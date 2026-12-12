@@ -262,14 +262,28 @@ def render_ir_tab(
             if matched_sel:
                 item = matched_sel[0]
                 with st.container(border=True):
-                    d1, d2 = st.columns([1.4, 1.6])
+                    d1, d2 = st.columns([1.35, 1.65])
                     with d1:
                         st.markdown(f"#### {item.menu_name} (`{item.menu_id}`)")
                         st.write(item.description)
-                        m1, m2, m3 = st.columns(3)
-                        m1.metric("Harga", _fmt_rp(item.unit_price))
-                        m2.metric("Terjual", f"{_fmt_bulat(item.pop_qty)} {item.unit}")
-                        m3.metric("Urutan Laris", f"#{item.popularity_rank} / {len(df_menu)}")
+                        st.markdown(
+                            "<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));"
+                            "gap:10px;margin:10px 0 12px 0;'>"
+                            "  <div style='border:1px solid #CFD8DC;border-radius:8px;padding:10px 12px;background:#FAFAFA;'>"
+                            "    <div style='font-size:12px;color:#607D8B;'>Harga</div>"
+                            f"    <div style='font-size:20px;font-weight:700;color:#263238;margin-top:2px;'>{_fmt_rp(item.unit_price)}</div>"
+                            "  </div>"
+                            "  <div style='border:1px solid #CFD8DC;border-radius:8px;padding:10px 12px;background:#FAFAFA;'>"
+                            "    <div style='font-size:12px;color:#607D8B;'>Terjual</div>"
+                            f"    <div style='font-size:20px;font-weight:700;color:#263238;margin-top:2px;'>{_fmt_bulat(item.pop_qty)} <span style='font-size:13px;font-weight:500;color:#546E7A;'>{item.unit}</span></div>"
+                            "  </div>"
+                            "  <div style='border:1px solid #CFD8DC;border-radius:8px;padding:10px 12px;background:#FAFAFA;'>"
+                            "    <div style='font-size:12px;color:#607D8B;'>Urutan Laris</div>"
+                            f"    <div style='font-size:20px;font-weight:700;color:#263238;margin-top:2px;'>#{item.popularity_rank} <span style='font-size:13px;font-weight:500;color:#546E7A;'>/ {len(df_menu)}</span></div>"
+                            "  </div>"
+                            "</div>",
+                            unsafe_allow_html=True,
+                        )
                         st.caption(
                             f"Omzet periode aktif: {_fmt_rp(item.active_omzet)} | "
                             f"14 hari terakhir: {_fmt_bulat(item.recent_14d_qty)} {item.unit} | "
