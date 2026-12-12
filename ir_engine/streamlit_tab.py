@@ -177,18 +177,18 @@ def render_ir_tab(
     st.markdown("#### Cari Menu (Autocomplete & Ranked Suggestion)")
     st.caption("Klik salah satu contoh kueri di bawah atau ketik kata kunci sendiri:")
 
-    chip_cols = st.columns(len(CONTOH_KUERI) + 1)
-    for i, (lbl, q_val) in enumerate(CONTOH_KUERI):
-        with chip_cols[i]:
-            if st.button(lbl, key=f"ir_chip_{i}", width="stretch"):
-                st.session_state["ir_query_input"] = q_val
-                st.session_state["ir_selected_menu_id"] = None
-                st.rerun()
-    with chip_cols[-1]:
-        if st.button("Kosongkan", key="ir_chip_clear", width="stretch"):
-            st.session_state["ir_query_input"] = ""
-            st.session_state["ir_selected_menu_id"] = None
-            st.rerun()
+    # Bagi tombol contoh kueri ke 2 baris (6 kolom) agar teks tidak terpotong di layar laptop
+    all_chips = list(CONTOH_KUERI) + [("Kosongkan", "")]
+    for row_start in range(0, len(all_chips), 6):
+        row_items = all_chips[row_start : row_start + 6]
+        chip_cols = st.columns(6)
+        for j, (lbl, q_val) in enumerate(row_items):
+            idx_global = row_start + j
+            with chip_cols[j]:
+                if st.button(lbl, key=f"ir_chip_{idx_global}", width="stretch"):
+                    st.session_state["ir_query_input"] = q_val
+                    st.session_state["ir_selected_menu_id"] = None
+                    st.rerun()
 
     col_q, col_cat, col_k = st.columns([3.0, 1.3, 0.9])
     with col_q:
@@ -261,11 +261,16 @@ def render_ir_tab(
             if not query_text.strip()
             else f"Saran Pencarian Teratas untuk `{query_text}` (Top-{len(suggestions)} Berperingkat)"
         )
-        st.markdown(f"**{sugg_title}**")
-        sugg_btn_cols = st.columns(len(suggestions))
-        for idx, s_item in enumerate(suggestions):
-            with sugg_btn_cols[idx]:
-                btn_label = f"#{s_item.rank} {s_item.menu_name}\n({_fmt_bulat(s_item.pop_qty)} {s_item.unit})"
+        with st.container(border=True):
+            st.markdown(f"**{sugg_title}**")
+            st.caption("Klik salah satu saran di bawah untuk melihat detail menu & tren penjualan 30 hari terakhir:")
+            for idx, s_item in enumerate(suggestions):
+                star_txt = "★ " if idx == 0 else ""
+                btn_label = (
+                    f"#{s_item.rank} {star_txt}{s_item.menu_name}  ·  {s_item.category}  ·  "
+                    f"{_fmt_bulat(s_item.pop_qty)} {s_item.unit} terjual  ·  "
+                    f"{_fmt_rp(s_item.unit_price)}  (Skor {_fmt_desimal(s_item.final_score, 3)})"
+                )
                 if st.button(
                     btn_label,
                     key=f"ir_sugg_btn_{s_item.menu_id}_{idx}",
