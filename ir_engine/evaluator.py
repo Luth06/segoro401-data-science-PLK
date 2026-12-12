@@ -309,10 +309,10 @@ def evaluate_ir_systems(
     """
     queries = benchmark_queries if benchmark_queries is not None else DEFAULT_BENCHMARK_QUERIES
     methods = [
-        ("baseline_substring", "Baseline: Substring (Abjad A-Z)"),
-        ("bm25_only", "BM25F Teks Murni (alpha=1,00)"),
-        ("hybrid_tfidf", f"Hybrid TF-IDF + Popularitas (alpha={alpha:.2f})"),
-        ("hybrid_bm25", f"Hybrid BM25F + Popularitas (alpha={alpha:.2f})"),
+        ("baseline_substring", "Substring (Abjad A-Z)"),
+        ("bm25_only", "BM25F (Teks Saja)"),
+        ("hybrid_tfidf", f"TF-IDF + Popularitas (a={alpha:.2f})"),
+        ("hybrid_bm25", f"BM25F + Popularitas (a={alpha:.2f})"),
     ]
 
     summary_rows: list[dict[str, Any]] = []

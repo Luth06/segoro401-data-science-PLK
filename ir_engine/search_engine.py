@@ -600,15 +600,15 @@ class MenuSearchEngine:
 
             # Alasan ringkas untuk ditampilkan di saran pencarian (UI)
             label_match = {
-                "exact_name": "Cocok persis nama menu",
+                "exact_name": "Nama cocok persis",
                 "name_match": "Cocok nama menu",
                 "prefix_match": "Cocok awalan kata",
-                "synonym_match": "Cocok sinonim/kategori",
-                "fuzzy_typo": "Koreksi typo otomatis",
-                "semantic_tag": "Cocok kategori/atribut",
+                "synonym_match": "Cocok kata terkait",
+                "fuzzy_typo": "Koreksi ejaan",
+                "semantic_tag": "Cocok kategori/kata kunci",
             }.get(item["match_type"], "Relevan")
             qty_txt = f"{doc['pop_qty']:,}".replace(",", ".")
-            reason = f"{label_match} · Terjual {qty_txt} {doc['unit']} (#{doc['popularity_rank']} terlaris)"
+            reason = f"{label_match}, terjual {qty_txt} {doc['unit']} (peringkat laris #{doc['popularity_rank']})"
 
             results.append(
                 SearchResult(

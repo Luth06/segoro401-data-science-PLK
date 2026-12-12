@@ -53,7 +53,7 @@ BULAN_MAP = {
 }
 
 st.set_page_config(
-    page_title="Dasbor Analitik & Pencarian IR — Warkop Segoro 401 (Simulasi)",
+    page_title="Dasbor Warkop Segoro 401 — Pencarian & Analitik (Simulasi)",
     # page_icon="☕",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -1136,7 +1136,7 @@ tampilkan_kpi_utama(
 st.caption(CAPTION_SOROTAN)
 
 tab_ir, tab_ringkasan, tab_tren, tab_stok = st.tabs([
-    "Pencarian & Ranking (IR)",
+    "Pencarian & Ranking",
     "Ringkasan",
     "Tren & Jam Sibuk",
     "Stok & Perkiraan",

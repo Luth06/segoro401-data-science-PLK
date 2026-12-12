@@ -51,127 +51,127 @@ PHRASE_REPLACEMENTS: dict[str, str] = {
     "kopi putih": "white kopi",
 }
 
-# Pengayaan kata kunci & deskripsi per menu_id (30 menu aktual Segoro 401)
+# Pengayaan kata kunci & keterangan singkat per menu_id (30 menu aktual Segoro 401)
 MENU_ENRICHMENT: dict[str, dict[str, str]] = {
     "MNU-001": {
         "keywords": "kopi putih hangat panas seduh sachet warkop manis creamy coffee",
-        "description": "Kopi putih hangat khas warkop dengan rasa manis dan lembut.",
+        "description": "Kopi putih seduh panas",
     },
     "MNU-002": {
         "keywords": "kopi hitam tubruk pahit hangat panas klasik warkop coffee",
-        "description": "Kopi hitam tubruk Kapal Api seduh panas beraroma kuat.",
+        "description": "Kopi hitam tubruk panas",
     },
     "MNU-003": {
         "keywords": "kopi moka cokelat torabika hangat panas manis warkop coffee",
-        "description": "Kopi moka hangat dengan paduan rasa cokelat manis.",
+        "description": "Kopi moka seduh panas",
     },
     "MNU-004": {
         "keywords": "kopi susu torabika hangat panas manis creamy warkop coffee",
-        "description": "Kopi susu hangat Torabika dengan rasa gurih dan manis.",
+        "description": "Kopi susu seduh panas",
     },
     "MNU-005": {
         "keywords": "kopi hitam luwak hangat panas pahit warkop coffee",
-        "description": "Kopi hitam panas Luak Hitam dengan cita rasa pekat.",
+        "description": "Kopi hitam seduh panas",
     },
     "MNU-006": {
         "keywords": "kopi moka cokelat abc hangat panas manis warkop coffee",
-        "description": "Kopi ABC Moka hangat dengan sentuhan cokelat.",
+        "description": "Kopi ABC moka panas",
     },
     "MNU-007": {
         "keywords": "kopi susu abc hangat panas manis creamy warkop coffee",
-        "description": "Kopi ABC Susu seduh hangat yang lembut dan manis.",
+        "description": "Kopi ABC susu panas",
     },
     "MNU-008": {
         "keywords": "sereal susu hangat panas sarapan mengenyangkan minuman manis",
-        "description": "Minuman sereal susu hangat pengganjal lapar di warkop.",
+        "description": "Minuman sereal hangat",
     },
     "MNU-009": {
         "keywords": "susu jahe hangat panas rempah wedang malam minuman tradisional",
-        "description": "Paduan susu dan jahe hangat untuk menghangatkan tubuh.",
+        "description": "Susu jahe seduh panas",
     },
     "MNU-010": {
         "keywords": "kopi hitam instan nescafe hangat panas warkop coffee",
-        "description": "Kopi instan Nescafe hangat klasik tanpa ampas.",
+        "description": "Kopi instan Nescafe panas",
     },
     "MNU-011": {
         "keywords": "kopi dingin es good day rasa manis segar warkop coffee",
-        "description": "Aneka varian kopi Good Day disajikan dingin dengan es.",
+        "description": "Varian kopi Good Day dingin",
     },
     "MNU-012": {
         "keywords": "kopi hitam dingin es americano pahit segar coffee",
-        "description": "Kopi hitam Americano dingin menyegarkan tanpa gula berlebih.",
+        "description": "Kopi hitam dingin",
     },
     "MNU-013": {
         "keywords": "cokelat dingin es beng beng manis segar minuman susu",
-        "description": "Minuman cokelat Drink Beng-Beng dingin manis dan creamy.",
+        "description": "Minuman cokelat Beng-Beng dingin",
     },
     "MNU-014": {
         "keywords": "cokelat dingin es chocolatos manis segar minuman",
-        "description": "Aneka rasa minuman cokelat Cokolatos dingin.",
+        "description": "Minuman cokelat Cokolatos dingin",
     },
     "MNU-015": {
         "keywords": "susu dingin es manis segar putih cokelat minuman kental",
-        "description": "Minuman susu kental manis disajikan dingin dengan es batu.",
+        "description": "Susu kental manis dingin",
     },
     "MNU-016": {
         "keywords": "cokelat susu dingin es milo malt manis segar minuman",
-        "description": "Minuman cokelat malt Milo dingin yang kaya rasa.",
+        "description": "Minuman cokelat Milo dingin",
     },
     "MNU-017": {
         "keywords": "susu dingin es hilo kalsium manis segar minuman",
-        "description": "Minuman susu HiLo dingin yang segar dan ringan.",
+        "description": "Minuman susu HiLo dingin",
     },
     "MNU-018": {
         "keywords": "minuman botol dingin es teh air mineral segar kemasan praktis",
-        "description": "Pilihan minuman kemasan botol dingin siap minum.",
+        "description": "Minuman botol kemasan dingin",
     },
     "MNU-019": {
         "keywords": "extra joss susu dingin es stamina energi segar minuman warkop",
-        "description": "Campuran minuman energi dan susu dingin khas warkop (Josua).",
+        "description": "Extra Joss campur susu dingin",
     },
     "MNU-020": {
         "keywords": "kukubima energi susu dingin es stamina segar minuman",
-        "description": "Minuman energi Kuku Bima dicampur susu dingin menyegarkan.",
+        "description": "Kuku Bima campur susu dingin",
     },
     "MNU-021": {
         "keywords": "hemaviton jreng energi susu dingin es stamina segar minuman",
-        "description": "Minuman energi Hemaviton dipadukan susu dingin favorit pelanggan.",
+        "description": "Hemaviton campur susu dingin",
     },
     "MNU-022": {
         "keywords": "pop ice blender es dingin rasa buah manis segar minuman",
-        "description": "Aneka rasa Pop Ice dingin manis dan menyegarkan.",
+        "description": "Varian minuman Pop Ice dingin",
     },
     "MNU-023": {
         "keywords": "es uyu susu dingin aneka rasa manis segar minuman favorit",
-        "description": "Minuman susu dingin aneka rasa (Aneka Uyu) yang populer.",
+        "description": "Varian minuman susu Uyu dingin",
     },
     "MNU-024": {
         "keywords": "jeruk buah nutrisari es dingin segar vitamin minuman",
-        "description": "Aneka minuman buah Nutrisari dingin yang menyegarkan.",
+        "description": "Varian minuman buah Nutrisari dingin",
     },
     "MNU-025": {
         "keywords": "segar dingin es adem panas dalam larutan minuman herbal",
-        "description": "Minuman penyegar pereda panas dalam disajikan dingin.",
+        "description": "Minuman Segar Dingin",
     },
     "MNU-026": {
         "keywords": "adem sari panas dalam dingin es herbal larutan segar minuman",
-        "description": "Minuman herbal Adem Sari dingin untuk meredakan panas dalam.",
+        "description": "Minuman Adem Sari dingin",
     },
     "MNU-027": {
         "keywords": "kukubima energi dingin es stamina segar minuman tanpa susu",
-        "description": "Minuman energi Kuku Bima dingin menyegarkan.",
+        "description": "Minuman energi Kuku Bima dingin",
     },
     "MNU-028": {
         "keywords": "mie mi goreng indomie telur makanan berat kenyang lapar warkop",
-        "description": "Mi instan goreng hangat dengan tambahan telur khas warkop.",
+        "description": "Mi instan goreng dengan telur",
     },
     "MNU-029": {
         "keywords": "mie mi kuah rebus indomie telur makanan hangat kenyang lapar warkop",
-        "description": "Mi instan kuah hangat dengan telur, menu makanan paling laris.",
+        "description": "Mi instan kuah dengan telur",
     },
     "MNU-030": {
         "keywords": "nasi sayur lodeh telur tempe makanan berat lauk warteg kenyang lapar",
-        "description": "Seporsi nasi hangat dengan sayur lodeh, telur, dan tempe khas Segoro 401.",
+        "description": "Nasi dengan sayur lodeh, telur, dan tempe",
     },
 }
 

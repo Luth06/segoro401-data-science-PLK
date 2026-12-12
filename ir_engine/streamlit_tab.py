@@ -1,12 +1,4 @@
-"""Komponen antarmuka Streamlit untuk Tab Information Retrieval (Pencarian & Ranking Menu).
-
-Menyediakan:
-1. Search Box + Live Ranked Search Suggestions (Query Auto-Completion)
-2. Kontrol Eksperimen IR (BM25F vs TF-IDF, slider alpha/beta, sinonim, fuzzy, sumber popularitas)
-3. Perbandingan Side-by-Side (Baseline Substring A-Z vs Hybrid IR Ranking)
-4. Explainable Ranking (Grafik kontribusi skor, tabel breakdown, & inspeksi Inverted Index)
-5. Panel Evaluasi Kuantitatif IR (Precision@5, Recall@5, MRR, NDCG@5 pada 18 kueri uji)
-"""
+"""Komponen antarmuka Streamlit untuk Tab Pencarian & Ranking Menu (Information Retrieval)."""
 
 from __future__ import annotations
 
@@ -21,7 +13,6 @@ from .search_engine import MenuSearchEngine, SearchResult
 
 WARNA_AKSEN = "#E65100"
 WARNA_BIRU = "#1E88E5"
-WARNA_HIJAU = "#2E7D32"
 WARNA_NETRAL = "#B0BEC5"
 WARNA_GRID = "rgba(120,144,156,0.18)"
 
@@ -34,8 +25,8 @@ CONTOH_KUERI = [
     ("makanan", "makanan"),
     ("nasi", "nasi"),
     ("mi goreng", "mi goreng"),
-    ("neskafe (typo)", "neskafe"),
-    ("hemafiton (typo)", "hemafiton"),
+    ("neskafe", "neskafe"),
+    ("hemafiton", "hemafiton"),
 ]
 
 
@@ -54,13 +45,13 @@ def _fmt_desimal(val: float, digit: int = 2) -> str:
 
 def _badge_match_html(match_type: str) -> str:
     mapping = {
-        "exact_name": ("#E8F5E9", "#1B5E20", "Exact Nama"),
-        "name_match": ("#E3F2FD", "#0D47A1", "Cocok Nama"),
-        "prefix_match": ("#FFF3E0", "#E65100", "Prefix / Autocomplete"),
+        "exact_name": ("#E8F5E9", "#1B5E20", "Nama persis"),
+        "name_match": ("#E3F2FD", "#0D47A1", "Cocok nama"),
+        "prefix_match": ("#FFF3E0", "#E65100", "Awalan kata"),
         "synonym_match": ("#F3E5F5", "#4A148C", "Sinonim"),
-        "fuzzy_typo": ("#FCE4EC", "#880E4F", "Koreksi Typo"),
-        "semantic_tag": ("#ECEFF1", "#37474F", "Kategori / Tag"),
-        "popular_default": ("#FFF8E1", "#F57F17", "Populer Teratas"),
+        "fuzzy_typo": ("#FCE4EC", "#880E4F", "Koreksi ejaan"),
+        "semantic_tag": ("#ECEFF1", "#37474F", "Kategori"),
+        "popular_default": ("#FFF8E1", "#F57F17", "Populer"),
     }
     bg, fg, label = mapping.get(match_type, ("#ECEFF1", "#37474F", match_type))
     return (
@@ -73,23 +64,22 @@ def _render_suggestion_card(res: SearchResult, is_top1: bool = False) -> str:
     border = f"2px solid {WARNA_AKSEN}" if is_top1 else "1px solid #CFD8DC"
     bg = "#FFF8F3" if is_top1 else "#FFFFFF"
     rank_bg = WARNA_AKSEN if is_top1 else "#546E7A"
-    star = "★ " if is_top1 else ""
     return (
         f"<div style='border:{border};background:{bg};border-radius:10px;padding:10px 14px;margin-bottom:8px;'>"
         f"  <div style='display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;'>"
         f"    <div style='display:flex;align-items:center;gap:8px;flex-wrap:wrap;'>"
         f"      <span style='background:{rank_bg};color:#fff;font-weight:700;font-size:12px;"
         f"      padding:2px 8px;border-radius:6px;'>#{res.rank}</span>"
-        f"      <span style='font-weight:700;font-size:15px;color:#263238;'>{star}{res.menu_name}</span>"
+        f"      <span style='font-weight:700;font-size:15px;color:#263238;'>{res.menu_name}</span>"
         f"      <span style='font-size:12px;color:#607D8B;'>({res.category})</span>"
         f"      {_badge_match_html(res.match_type)}"
         f"    </div>"
         f"    <div style='font-weight:700;font-size:13px;color:#263238;'>"
-        f"      {_fmt_rp(res.unit_price)} · Skor: {_fmt_desimal(res.final_score, 3)}"
+        f"      {_fmt_rp(res.unit_price)} | Skor {_fmt_desimal(res.final_score, 3)}"
         f"    </div>"
         f"  </div>"
         f"  <div style='margin-top:4px;font-size:12px;color:#455A64;'>"
-        f"    {res.match_reason} · {res.description}"
+        f"    {res.description} | {res.match_reason}"
         f"  </div>"
         f"</div>"
     )
@@ -101,68 +91,64 @@ def render_ir_tab(
     df_daily_all: pd.DataFrame,
     selected_cat: str = "Semua kategori",
 ) -> None:
-    """Render tab lengkap Information Retrieval: Pencarian, Ranked Suggestion, & Evaluasi."""
-    st.subheader("Pencarian Menu & Sistem Ranking (Information Retrieval)")
+    """Render tab pencarian menu, saran berperingkat, dan evaluasi IR."""
+    st.subheader("Pencarian Menu & Ranking")
     st.caption(
-        "Menerapkan **Ranked Retrieval** dan **Ranked Query Suggestion**: setiap kueri dicocokkan "
-        "melalui *Multi-Field Inverted Index* (**BM25F / TF-IDF + Prefix + Toleransi Typo**) lalu "
-        "diperingkatkan dengan sinyal popularitas pembelian sehingga menu yang paling sering dibeli "
-        "muncul di urutan pertama."
+        "Pencarian menu memakai indeks kata (BM25F / TF-IDF) yang digabung dengan jumlah penjualan, "
+        "sehingga menu yang lebih sering dibeli muncul di urutan atas."
     )
 
-    # Inisialisasi session state untuk kueri & menu terpilih
     if "ir_query_input" not in st.session_state:
         st.session_state["ir_query_input"] = "susu"
     if "ir_selected_menu_id" not in st.session_state:
         st.session_state["ir_selected_menu_id"] = None
 
-    # ------------------------------------------------------------------
-    # 1. PANEL KONFIGURASI EKSPERIMEN IR (Bisa digeser saat demo ke dospem)
-    # ------------------------------------------------------------------
-    with st.expander("Pengaturan Model & Bobot Ranking IR (untuk Eksperimen / Demo)", expanded=True):
-        c1, c2, c3, c4 = st.columns([1.3, 1.5, 1.4, 1.1])
+    # Pengaturan ranking ditaruh dalam expander tertutup secara default agar tampilan utama bersih
+    with st.expander("Pengaturan Ranking (Model & Bobot)", expanded=False):
+        c1, c2, c3, c4 = st.columns([1.2, 1.6, 1.4, 1.1])
         with c1:
             ir_model_label = st.selectbox(
-                "Model Relevansi Teks",
-                options=["Okapi BM25F (Recommended)", "TF-IDF Cosine"],
+                "Model Pembobotan Teks",
+                options=["BM25F", "TF-IDF Cosine"],
                 index=0,
                 key="ir_model_select",
-                help="BM25F memberi bobot berbeda per field (Nama=3,0; Kategori=1,4; Kata kunci=1,0).",
+                help="BM25F memberi bobot lebih besar untuk kecocokan di nama menu dibanding kategori atau kata kunci.",
             )
             ir_model = "tfidf" if "TF-IDF" in ir_model_label else "bm25"
         with c2:
             alpha = st.slider(
-                "Bobot Relevansi Teks (α) vs Popularitas (1 - α)",
+                "Bobot Relevansi Teks (alpha)",
                 min_value=0.0,
                 max_value=1.0,
                 value=0.65,
                 step=0.05,
                 key="ir_alpha_slider",
-                help="α = 1,00 berarti murni relevansi teks; α = 0,65 menyeimbangkan relevansi (65%) + popularitas (35%).",
+                help="alpha = 1,00 berarti hanya pakai kecocokan teks; sisanya (1 - alpha) untuk popularitas penjualan.",
             )
             beta = round(1.0 - alpha, 2)
-            st.caption(f"Komposisi skor: **Relevansi {int(round(alpha * 100))}%** · **Popularitas {int(round(beta * 100))}%**")
+            st.caption(
+                f"Relevansi teks {int(round(alpha * 100))}% dan popularitas {int(round(beta * 100))}%"
+            )
         with c3:
             pop_mode_label = st.selectbox(
-                "Sumber Sinyal Popularitas",
+                "Data Popularitas",
                 options=[
-                    "Keseluruhan 181 Hari (Master)",
-                    "Sesuai Filter Tanggal Aktif",
-                    "Tren 14 Hari Terakhir",
+                    "Semua data (181 hari)",
+                    "Sesuai filter tanggal",
+                    "14 hari terakhir",
                 ],
                 index=0,
                 key="ir_pop_mode",
             )
             pop_mode = {
-                "Keseluruhan 181 Hari (Master)": "all_time",
-                "Sesuai Filter Tanggal Aktif": "active_filter",
-                "Tren 14 Hari Terakhir": "recent_14d",
+                "Semua data (181 hari)": "all_time",
+                "Sesuai filter tanggal": "active_filter",
+                "14 hari terakhir": "recent_14d",
             }[pop_mode_label]
         with c4:
-            use_synonyms = st.checkbox("Sinonim & Normalisasi", value=True, key="ir_use_syn")
-            use_fuzzy = st.checkbox("Toleransi Typo (Fuzzy)", value=True, key="ir_use_fuzzy")
+            use_synonyms = st.checkbox("Normalisasi sinonim", value=True, key="ir_use_syn")
+            use_fuzzy = st.checkbox("Toleransi salah ketik", value=True, key="ir_use_fuzzy")
 
-    # Bangun korpus terenkripsi metadata + mesin IR
     corpus_df = build_enriched_menu_corpus(
         df_menu=df_menu,
         df_trx=df_trx_filtered,
@@ -172,37 +158,21 @@ def render_ir_tab(
     engine = MenuSearchEngine(corpus_df)
 
     # ------------------------------------------------------------------
-    # 2. SEARCH BOX + CONTOH KUERI CEPAT + LIVE RANKED SUGGESTION
+    # 1. KOLOM PENCARIAN & SARAN TERATAS
     # ------------------------------------------------------------------
-    st.markdown("#### Cari Menu (Autocomplete & Ranked Suggestion)")
-    st.caption("Klik salah satu contoh kueri di bawah atau ketik kata kunci sendiri:")
-
-    # Bagi tombol contoh kueri ke 2 baris (6 kolom) agar teks tidak terpotong di layar laptop
-    all_chips = list(CONTOH_KUERI) + [("Kosongkan", "")]
-    for row_start in range(0, len(all_chips), 6):
-        row_items = all_chips[row_start : row_start + 6]
-        chip_cols = st.columns(6)
-        for j, (lbl, q_val) in enumerate(row_items):
-            idx_global = row_start + j
-            with chip_cols[j]:
-                if st.button(lbl, key=f"ir_chip_{idx_global}", width="stretch"):
-                    st.session_state["ir_query_input"] = q_val
-                    st.session_state["ir_selected_menu_id"] = None
-                    st.rerun()
-
     col_q, col_cat, col_k = st.columns([3.0, 1.3, 0.9])
     with col_q:
         query_text = st.text_input(
-            "Kata kunci pencarian menu",
+            "Cari menu",
             key="ir_query_input",
-            placeholder="Misal: susu, mi, kopi, aneka, nasi, cokelat, atau typo seperti neskafe...",
+            placeholder="Ketik nama menu atau kata kunci (mis. susu, mi, kopi, nasi, neskafe)...",
             label_visibility="collapsed",
         )
     with col_cat:
         cat_opts = ["Semua kategori"] + sorted(df_menu["category"].dropna().unique().tolist())
         default_cat_idx = cat_opts.index(selected_cat) if selected_cat in cat_opts else 0
         ir_cat = st.selectbox(
-            "Filter kategori IR",
+            "Kategori",
             options=cat_opts,
             index=default_cat_idx,
             label_visibility="collapsed",
@@ -217,6 +187,19 @@ def render_ir_tab(
             label_visibility="collapsed",
             key="ir_top_k",
         )
+
+    st.caption("Pencarian cepat:")
+    all_chips = list(CONTOH_KUERI) + [("Reset", "")]
+    for row_start in range(0, len(all_chips), 6):
+        row_items = all_chips[row_start : row_start + 6]
+        chip_cols = st.columns(6)
+        for j, (lbl, q_val) in enumerate(row_items):
+            idx_global = row_start + j
+            with chip_cols[j]:
+                if st.button(lbl, key=f"ir_chip_{idx_global}", width="stretch"):
+                    st.session_state["ir_query_input"] = q_val
+                    st.session_state["ir_selected_menu_id"] = None
+                    st.rerun()
 
     cat_arg = None if ir_cat == "Semua kategori" else ir_cat
     suggestions = engine.suggest(
@@ -243,33 +226,27 @@ def render_ir_tab(
         category_filter=cat_arg,
     )
 
-    # Panel Live Ranked Suggestions (Top-5 Autocomplete)
     if not query_text.strip():
-        st.info(
-            "**Zero-Query Suggestions:** Karena kolom pencarian masih kosong, sistem otomatis "
-            "menyarankan **5 menu paling sering dibeli** sebagai rekomendasi cepat."
-        )
+        st.info("Kolom pencarian masih kosong. Daftar di bawah menampilkan 5 menu paling sering dibeli.")
     elif not suggestions:
         st.warning(
-            f"Tidak ditemukan menu untuk kueri **`{query_text}`**. Coba aktifkan opsi "
-            "**Sinonim & Normalisasi** atau **Toleransi Typo (Fuzzy)**, atau gunakan kata kunci lain."
+            f"Menu dengan kata kunci '{query_text}' tidak ditemukan. "
+            "Coba periksa ejaan atau aktifkan opsi normalisasi sinonim dan toleransi salah ketik."
         )
 
     if suggestions:
         sugg_title = (
-            "Saran Pencarian Teratas (Zero-Query · Paling Laris)"
+            "Menu Paling Sering Dibeli"
             if not query_text.strip()
-            else f"Saran Pencarian Teratas untuk `{query_text}` (Top-{len(suggestions)} Berperingkat)"
+            else f"Saran Pencarian untuk '{query_text}'"
         )
         with st.container(border=True):
             st.markdown(f"**{sugg_title}**")
-            st.caption("Klik salah satu saran di bawah untuk melihat detail menu & tren penjualan 30 hari terakhir:")
+            st.caption("Klik salah satu menu untuk melihat rincian penjualan 30 hari terakhir.")
             for idx, s_item in enumerate(suggestions):
-                star_txt = "★ " if idx == 0 else ""
                 btn_label = (
-                    f"#{s_item.rank} {star_txt}{s_item.menu_name}  ·  {s_item.category}  ·  "
-                    f"{_fmt_bulat(s_item.pop_qty)} {s_item.unit} terjual  ·  "
-                    f"{_fmt_rp(s_item.unit_price)}  (Skor {_fmt_desimal(s_item.final_score, 3)})"
+                    f"#{s_item.rank} {s_item.menu_name} ({s_item.category}) - "
+                    f"{_fmt_bulat(s_item.pop_qty)} {s_item.unit} terjual, {_fmt_rp(s_item.unit_price)}"
                 )
                 if st.button(
                     btn_label,
@@ -279,7 +256,6 @@ def render_ir_tab(
                 ):
                     st.session_state["ir_selected_menu_id"] = s_item.menu_id
 
-        # Tampilkan kartu detail bila pengguna mengklik salah satu saran
         sel_mid = st.session_state.get("ir_selected_menu_id")
         if sel_mid:
             matched_sel = [r for r in results if r.menu_id == sel_mid]
@@ -293,11 +269,11 @@ def render_ir_tab(
                         m1, m2, m3 = st.columns(3)
                         m1.metric("Harga", _fmt_rp(item.unit_price))
                         m2.metric("Terjual", f"{_fmt_bulat(item.pop_qty)} {item.unit}")
-                        m3.metric("Peringkat Laris", f"#{item.popularity_rank} / {len(df_menu)}")
+                        m3.metric("Urutan Laris", f"#{item.popularity_rank} / {len(df_menu)}")
                         st.caption(
-                            f"Omzet periode aktif: **{_fmt_rp(item.active_omzet)}** · "
-                            f"Tren 14 hari: **{_fmt_bulat(item.recent_14d_qty)} {item.unit}** · "
-                            f"Skor Akhir IR: **{_fmt_desimal(item.final_score, 4)}**"
+                            f"Omzet periode aktif: {_fmt_rp(item.active_omzet)} | "
+                            f"14 hari terakhir: {_fmt_bulat(item.recent_14d_qty)} {item.unit} | "
+                            f"Skor ranking: {_fmt_desimal(item.final_score, 4)}"
                         )
                     with d2:
                         df_item_daily = df_daily_all[df_daily_all["menu_id"] == item.menu_id].copy()
@@ -308,7 +284,7 @@ def render_ir_tab(
                                 df_item_daily,
                                 x=date_col,
                                 y="qty_sold",
-                                title=f"Tren Penjualan 30 Hari Terakhir — {item.menu_name}",
+                                title=f"Penjualan 30 Hari Terakhir ({item.menu_name})",
                                 labels={date_col: "Tanggal", "qty_sold": "Porsi"},
                             )
                             fig_mini.update_traces(line_color=WARNA_AKSEN, fillcolor="rgba(230,81,0,0.14)")
@@ -324,17 +300,17 @@ def render_ir_tab(
     st.divider()
 
     # ------------------------------------------------------------------
-    # 3. PERBANDINGAN SIDE-BY-SIDE: BASELINE VS HYBRID IR RANKING
+    # 2. PERBANDINGAN URUTAN: SUBSTRING ABJAD VS RANKING IR
     # ------------------------------------------------------------------
     if query_text.strip():
-        st.markdown(f"#### Perbandingan Hasil: Pencarian Biasa vs Hybrid IR Ranking (`{query_text}`)")
+        st.markdown(f"#### Perbandingan Urutan Pencarian ('{query_text}')")
         col_base, col_hyb = st.columns(2)
 
         with col_base:
-            st.markdown("##### Pencarian Biasa (Substring · Urut Abjad A–Z)")
-            st.caption("Hanya mencocokkan potongan teks persis, tanpa sinonim, typo, maupun ranking popularitas.")
+            st.markdown("##### Pencarian Biasa (Urut Abjad A-Z)")
+            st.caption("Hanya mencocokkan potongan kata dan mengurutkan sesuai abjad.")
             if not baseline_results:
-                st.warning("Tidak ada hasil (0 ditemukan).")
+                st.warning("Tidak ada hasil.")
             else:
                 for b_item in baseline_results[:5]:
                     st.markdown(
@@ -346,17 +322,18 @@ def render_ir_tab(
                         f"    <div style='font-size:12px;color:#455A64;'>{_fmt_bulat(b_item.pop_qty)} {b_item.unit}</div>"
                         f"  </div>"
                         f"  <div style='font-size:12px;color:#78909C;margin-top:3px;'>"
-                        f"    Urutan abjad · Peringkat laris global #{b_item.popularity_rank}"
+                        f"    Urut abjad, peringkat laris #{b_item.popularity_rank}"
                         f"  </div>"
                         f"</div>",
                         unsafe_allow_html=True,
                     )
 
         with col_hyb:
-            st.markdown(f"##### Hybrid IR Ranking ({ir_model.upper()} + Popularitas)")
+            model_nama = "TF-IDF" if ir_model == "tfidf" else "BM25F"
+            st.markdown(f"##### Ranking {model_nama} + Popularitas")
             st.caption(
-                f"Menggabungkan relevansi teks ({int(round(alpha * 100))}%) dan popularitas pembelian "
-                f"({int(round(beta * 100))}%) dengan *coverage gating*."
+                f"Bobot relevansi teks {int(round(alpha * 100))}% dan popularitas penjualan "
+                f"{int(round(beta * 100))}%."
             )
             if not results:
                 st.warning("Tidak ada hasil.")
@@ -368,10 +345,10 @@ def render_ir_tab(
                     )
 
         # ------------------------------------------------------------------
-        # 4. EXPLAINABLE RANKING: GRAFIK KONTRIBUSI SKOR & INVERTED INDEX
+        # 3. KOMPOSISI SKOR RANKING & INSPEKSI INVERTED INDEX
         # ------------------------------------------------------------------
         if results:
-            st.markdown("#### Transparansi Skor Ranking (Explainable IR)")
+            st.markdown("#### Komposisi Skor Ranking")
             res_df = pd.DataFrame([r.to_dict() for r in results])
             res_df["contrib_rel"] = (alpha * res_df["text_relevance"]).round(4)
             res_df["contrib_pop"] = (
@@ -379,12 +356,12 @@ def render_ir_tab(
             ).round(4)
 
             fig_stack = go.Figure()
-            plot_df = res_df.iloc[::-1]  # agar #1 berada di paling atas
+            plot_df = res_df.iloc[::-1]
             fig_stack.add_trace(
                 go.Bar(
                     y=plot_df["menu_name"],
                     x=plot_df["contrib_rel"],
-                    name=f"Kontribusi Relevansi Teks (α={alpha:.2f})",
+                    name=f"Relevansi Teks ({int(round(alpha * 100))}%)",
                     orientation="h",
                     marker_color=WARNA_BIRU,
                     text=plot_df["contrib_rel"].map(lambda v: f"{v:.2f}" if v >= 0.05 else ""),
@@ -395,7 +372,7 @@ def render_ir_tab(
                 go.Bar(
                     y=plot_df["menu_name"],
                     x=plot_df["contrib_pop"],
-                    name=f"Kontribusi Popularitas Pembelian (β={beta:.2f})",
+                    name=f"Popularitas Penjualan ({int(round(beta * 100))}%)",
                     orientation="h",
                     marker_color=WARNA_AKSEN,
                     text=plot_df["contrib_pop"].map(lambda v: f"{v:.2f}" if v >= 0.05 else ""),
@@ -405,8 +382,8 @@ def render_ir_tab(
             fig_stack.update_layout(
                 barmode="stack",
                 template="plotly_white",
-                title=f"Komposisi Skor Akhir untuk Kueri \"{query_text}\" (Total = Relevansi + Popularitas)",
-                xaxis_title="Skor Akhir (0,00 – 1,00)",
+                title=f"Pembagian Skor untuk '{query_text}'",
+                xaxis_title="Skor Akhir (0 - 1)",
                 yaxis_title="",
                 height=max(260, 42 * len(plot_df) + 90),
                 margin=dict(l=16, r=30, t=72, b=16),
@@ -417,7 +394,7 @@ def render_ir_tab(
             fig_stack.update_xaxes(range=[0, 1.05], showgrid=True, gridcolor=WARNA_GRID)
             st.plotly_chart(fig_stack, width="stretch")
 
-            with st.expander("Tabel Rincian Skor IR per Menu & Inspeksi Inverted Index", expanded=False):
+            with st.expander("Detail Skor & Indeks Kata (Inverted Index)", expanded=False):
                 tabel_tampil = res_df[
                     [
                         "rank", "menu_id", "menu_name", "category", "match_type",
@@ -431,41 +408,37 @@ def render_ir_tab(
                         "menu_name": "Nama Menu",
                         "category": "Kategori",
                         "match_type": "Tipe Cocok",
-                        "matched_terms": "Term Cocok",
+                        "matched_terms": "Kata Cocok",
                         "bm25_raw": "BM25F",
-                        "tfidf_cosine": "TF-IDF Cos",
-                        "text_relevance": "Relevansi (0-1)",
+                        "tfidf_cosine": "TF-IDF",
+                        "text_relevance": "Relevansi",
                         "pop_qty": "Terjual",
-                        "popularity_score": "Popularitas (0-1)",
+                        "popularity_score": "Popularitas",
                         "final_score": "Skor Akhir",
                     }
                 )
                 st.dataframe(tabel_tampil, width="stretch", hide_index=True)
 
-                st.markdown("**Cuplikan Multi-Field Inverted Index & Bobot IDF untuk Kueri Ini:**")
+                st.markdown("**Cuplikan Inverted Index & Nilai IDF:**")
                 idx_df = engine.inspect_inverted_index(query_text, use_synonyms=use_synonyms)
                 if not idx_df.empty:
                     st.dataframe(idx_df, width="stretch", hide_index=True)
                 st.caption(
-                    f"Statistik korpus: **{engine.n_docs} dokumen menu** · "
-                    f"**{len(engine.vocab)} term unik** di Inverted Index · "
-                    f"Rata-rata panjang dokumen berbobot (`avg_dl`) = **{_fmt_desimal(engine.avg_dl, 2)}**."
+                    f"Total {engine.n_docs} dokumen menu, {len(engine.vocab)} kata unik di indeks, "
+                    f"rata-rata panjang dokumen berbobot = {_fmt_desimal(engine.avg_dl, 2)}."
                 )
 
     st.divider()
 
     # ------------------------------------------------------------------
-    # 5. PANEL EVALUASI KUANTITATIF INFORMATION RETRIEVAL (18 KUERI UJI)
+    # 4. EVALUASI PENCARIAN (18 KUERI UJI)
     # ------------------------------------------------------------------
-    st.markdown("#### Evaluasi Kuantitatif Sistem Information Retrieval (18 Kueri Uji)")
+    st.markdown(f"#### Evaluasi Pencarian ({len(DEFAULT_BENCHMARK_QUERIES)} Kueri Uji)")
     st.caption(
-        "Mengukur kualitas ranking secara objektif memakai metrik standar Information Retrieval "
-        "(**Precision@5**, **Recall@5**, **MRR**, **NDCG@5**, dan **Zero-Result Rate**) pada "
-        f"{len(DEFAULT_BENCHMARK_QUERIES)} kueri uji (ranking popularitas, semantik, presisi multi-kata, "
-        "sinonim, dan typo)."
+        "Perbandingan kualitas urutan pencarian memakai metrik Precision@5, Recall@5, MRR, dan NDCG@5 "
+        "pada 18 kueri uji (ranking popularitas, kategori, kueri multi-kata, sinonim, dan salah ketik)."
     )
 
-    # Evaluasi selalu memakai master popularity (all_time) agar sejalan dengan qrels benchmark 181 hari
     eval_corpus = build_enriched_menu_corpus(
         df_menu=df_menu,
         df_trx=None,
@@ -481,28 +454,27 @@ def render_ir_tab(
 
     k1, k2, k3, k4 = st.columns(4)
     k1.metric(
-        "NDCG@5 (Kualitas Ranking)",
+        "NDCG@5",
         f"{row_hyb['NDCG@5']:.4f}",
-        delta=f"+{(row_hyb['NDCG@5'] - row_base['NDCG@5']):.4f} vs Baseline",
+        delta=f"+{(row_hyb['NDCG@5'] - row_base['NDCG@5']):.4f} vs abjad",
     )
     k2.metric(
-        "MRR (Ketepatan Rank #1)",
+        "MRR",
         f"{row_hyb['MRR']:.4f}",
-        delta=f"+{(row_hyb['MRR'] - row_base['MRR']):.4f} vs Baseline",
+        delta=f"+{(row_hyb['MRR'] - row_base['MRR']):.4f} vs abjad",
     )
     k3.metric(
         "Precision@5",
         f"{row_hyb['Precision@5']:.4f}",
-        delta=f"+{(row_hyb['Precision@5'] - row_base['Precision@5']):.4f} vs Baseline",
+        delta=f"+{(row_hyb['Precision@5'] - row_base['Precision@5']):.4f} vs abjad",
     )
     k4.metric(
-        "Zero-Result Rate",
+        "Kueri tanpa hasil",
         f"{row_hyb['Zero-Result (%)']:.1f}%",
-        delta=f"{(row_hyb['Zero-Result (%)'] - row_base['Zero-Result (%)']):.1f}% vs Baseline",
+        delta=f"{(row_hyb['Zero-Result (%)'] - row_base['Zero-Result (%)']):.1f}% vs abjad",
         delta_color="inverse",
     )
 
-    # Grafik perbandingan 4 sistem IR
     melt_df = summary_df.melt(
         id_vars=["Sistem", "method_key"],
         value_vars=["Precision@5", "Recall@5", "MRR", "NDCG@5"],
@@ -516,13 +488,13 @@ def render_ir_tab(
         color="Sistem",
         barmode="group",
         text=melt_df["Skor"].map(lambda v: f"{v:.2f}"),
-        title=f"Perbandingan 4 Metode Pencarian pada 18 Kueri Uji (α = {eval_alpha:.2f})",
+        title=f"Perbandingan 4 Metode Pencarian (alpha = {eval_alpha:.2f})",
         color_discrete_sequence=[WARNA_NETRAL, "#78909C", WARNA_BIRU, WARNA_AKSEN],
     )
     fig_eval.update_traces(textposition="outside", textfont_size=11)
     fig_eval.update_layout(
         template="plotly_white",
-        yaxis=dict(range=[0, 1.12], showgrid=True, gridcolor=WARNA_GRID, title="Skor (0 – 1)"),
+        yaxis=dict(range=[0, 1.12], showgrid=True, gridcolor=WARNA_GRID, title="Skor (0 - 1)"),
         xaxis_title="",
         height=390,
         margin=dict(l=16, r=16, t=80, b=16),
@@ -532,11 +504,17 @@ def render_ir_tab(
     )
     st.plotly_chart(fig_eval, width="stretch")
 
-    with st.expander("Lihat Tabel Ringkasan & Rincian Evaluasi 18 Kueri Uji", expanded=False):
-        st.markdown("**Ringkasan Macro-Average 4 Sistem:**")
-        st.dataframe(summary_df.drop(columns=["method_key"]), width="stretch", hide_index=True)
+    with st.expander("Tabel Ringkasan & Perbandingan per Kueri", expanded=False):
+        st.markdown("**Rata-rata 18 Kueri Uji:**")
+        st.dataframe(
+            summary_df.drop(columns=["method_key"]).rename(
+                columns={"Zero-Result (%)": "Tanpa Hasil (%)"}
+            ),
+            width="stretch",
+            hide_index=True,
+        )
 
-        st.markdown("**Perbandingan Top-1 Hasil per Kueri (Baseline vs BM25F Murni vs Hybrid BM25F + Popularitas):**")
+        st.markdown("**Hasil Urutan #1 per Kueri:**")
         tipe_opts = ["Semua tipe uji"] + sorted(detail_df["Tipe Uji"].unique().tolist())
         sel_tipe = st.selectbox("Filter tipe kueri uji", options=tipe_opts, key="ir_eval_filter")
         det_sub = detail_df if sel_tipe == "Semua tipe uji" else detail_df[detail_df["Tipe Uji"] == sel_tipe]
@@ -545,10 +523,10 @@ def render_ir_tab(
         ).reset_index()
         piv_top1 = piv_top1.rename(
             columns={
-                "baseline_substring": "Baseline (Substring A-Z)",
-                "bm25_only": "BM25F Murni (Tanpa Pop.)",
-                "hybrid_tfidf": "Hybrid TF-IDF + Pop.",
-                "hybrid_bm25": "Hybrid BM25F + Pop. (Usulan)",
+                "baseline_substring": "Substring (Abjad)",
+                "bm25_only": "BM25F (Teks Saja)",
+                "hybrid_tfidf": "TF-IDF + Popularitas",
+                "hybrid_bm25": "BM25F + Popularitas",
             }
         )
         st.dataframe(piv_top1, width="stretch", hide_index=True)
