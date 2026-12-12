@@ -1,0 +1,16 @@
+# Python & Environment
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.streamlit/secrets.toml
+
+# Jupyter & OS
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+
+# Database uji lokal
+*.db
+*.sqlite3

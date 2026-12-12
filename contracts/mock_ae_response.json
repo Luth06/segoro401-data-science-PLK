@@ -1,0 +1,866 @@
+{
+  "status": "success",
+  "source_mode": "mock_baseline_ds_plug_and_play",
+  "data_label": "simulasi",
+  "as_of_date": "2023-06-30",
+  "horizon_days": 3,
+  "horizon_dates": [
+    "2023-07-01",
+    "2023-07-02",
+    "2023-07-03"
+  ],
+  "model_info": {
+    "name": "Baseline Moving Average 7 Hari (Mock Pra-Integrasi AE)",
+    "note": "Akan digantikan otomatis oleh endpoint FastAPI model terbaik tim AE."
+  },
+  "summary": {
+    "total_menu": 30,
+    "menu_kritis": 10,
+    "menu_waspada": 10,
+    "menu_aman": 10,
+    "total_unit_restock": 752
+  },
+  "disclaimer": "Angka prediksi dan rekomendasi restok ini dihitung dari data simulasi (bukan transaksi riil Warung Kopi Segoro 401). Hanya digunakan untuk demonstrasi MVP dan tidak boleh dijadikan dasar belanja stok riil sebelum divalidasi pemilik UMKM.",
+  "recommendations": [
+    {
+      "menu_id": "MNU-001",
+      "menu_name": "White Kopi",
+      "category": "Minuman Panas",
+      "unit": "gelas",
+      "unit_price": 5000,
+      "current_stock": 10,
+      "safety_stock": 16,
+      "predicted_3d_qty": 43.8,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 14.6
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 14.6
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 14.6
+        }
+      ],
+      "recommended_restock": 50,
+      "risk_status": "KRITIS",
+      "calculation_basis": "max(0, ceil(43.8) + 16 - 10) = 50 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-002",
+      "menu_name": "Kapal Api",
+      "category": "Minuman Panas",
+      "unit": "gelas",
+      "unit_price": 5000,
+      "current_stock": 42,
+      "safety_stock": 15,
+      "predicted_3d_qty": 33.3,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 11.1
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 11.1
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 11.1
+        }
+      ],
+      "recommended_restock": 7,
+      "risk_status": "WASPADA",
+      "calculation_basis": "max(0, ceil(33.3) + 15 - 42) = 7 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-003",
+      "menu_name": "Tora Moka",
+      "category": "Minuman Panas",
+      "unit": "gelas",
+      "unit_price": 5000,
+      "current_stock": 86,
+      "safety_stock": 16,
+      "predicted_3d_qty": 42.0,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 14.0
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 14.0
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 14.0
+        }
+      ],
+      "recommended_restock": 0,
+      "risk_status": "AMAN",
+      "calculation_basis": "max(0, ceil(42.0) + 16 - 86) = 0 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-004",
+      "menu_name": "Tora Susu",
+      "category": "Minuman Panas",
+      "unit": "gelas",
+      "unit_price": 5000,
+      "current_stock": 9,
+      "safety_stock": 15,
+      "predicted_3d_qty": 48.3,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 16.1
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 16.1
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 16.1
+        }
+      ],
+      "recommended_restock": 55,
+      "risk_status": "KRITIS",
+      "calculation_basis": "max(0, ceil(48.3) + 15 - 9) = 55 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-005",
+      "menu_name": "Luak Hitam",
+      "category": "Minuman Panas",
+      "unit": "gelas",
+      "unit_price": 5000,
+      "current_stock": 44,
+      "safety_stock": 16,
+      "predicted_3d_qty": 35.7,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 11.9
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 11.9
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 11.9
+        }
+      ],
+      "recommended_restock": 8,
+      "risk_status": "WASPADA",
+      "calculation_basis": "max(0, ceil(35.7) + 16 - 44) = 8 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-006",
+      "menu_name": "ABC Moka",
+      "category": "Minuman Panas",
+      "unit": "gelas",
+      "unit_price": 5000,
+      "current_stock": 78,
+      "safety_stock": 15,
+      "predicted_3d_qty": 37.2,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 12.4
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 12.4
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 12.4
+        }
+      ],
+      "recommended_restock": 0,
+      "risk_status": "AMAN",
+      "calculation_basis": "max(0, ceil(37.2) + 15 - 78) = 0 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-007",
+      "menu_name": "ABC Susu",
+      "category": "Minuman Panas",
+      "unit": "gelas",
+      "unit_price": 5000,
+      "current_stock": 9,
+      "safety_stock": 15,
+      "predicted_3d_qty": 30.3,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 10.1
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 10.1
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 10.1
+        }
+      ],
+      "recommended_restock": 37,
+      "risk_status": "KRITIS",
+      "calculation_basis": "max(0, ceil(30.3) + 15 - 9) = 37 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-008",
+      "menu_name": "Energen",
+      "category": "Minuman Panas",
+      "unit": "gelas",
+      "unit_price": 5000,
+      "current_stock": 37,
+      "safety_stock": 16,
+      "predicted_3d_qty": 28.8,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 9.6
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 9.6
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 9.6
+        }
+      ],
+      "recommended_restock": 8,
+      "risk_status": "WASPADA",
+      "calculation_basis": "max(0, ceil(28.8) + 16 - 37) = 8 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-009",
+      "menu_name": "Susu Jahe",
+      "category": "Minuman Panas",
+      "unit": "gelas",
+      "unit_price": 5000,
+      "current_stock": 80,
+      "safety_stock": 15,
+      "predicted_3d_qty": 38.7,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 12.9
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 12.9
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 12.9
+        }
+      ],
+      "recommended_restock": 0,
+      "risk_status": "AMAN",
+      "calculation_basis": "max(0, ceil(38.7) + 15 - 80) = 0 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-010",
+      "menu_name": "Nescafe",
+      "category": "Minuman Panas",
+      "unit": "gelas",
+      "unit_price": 5000,
+      "current_stock": 9,
+      "safety_stock": 15,
+      "predicted_3d_qty": 47.1,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 15.7
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 15.7
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 15.7
+        }
+      ],
+      "recommended_restock": 54,
+      "risk_status": "KRITIS",
+      "calculation_basis": "max(0, ceil(47.1) + 15 - 9) = 54 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-011",
+      "menu_name": "Aneka Good Day",
+      "category": "Minuman Dingin",
+      "unit": "gelas",
+      "unit_price": 7000,
+      "current_stock": 39,
+      "safety_stock": 16,
+      "predicted_3d_qty": 30.9,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 10.3
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 10.3
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 10.3
+        }
+      ],
+      "recommended_restock": 8,
+      "risk_status": "WASPADA",
+      "calculation_basis": "max(0, ceil(30.9) + 16 - 39) = 8 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-012",
+      "menu_name": "Americano",
+      "category": "Minuman Dingin",
+      "unit": "gelas",
+      "unit_price": 7000,
+      "current_stock": 85,
+      "safety_stock": 15,
+      "predicted_3d_qty": 42.0,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 14.0
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 14.0
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 14.0
+        }
+      ],
+      "recommended_restock": 0,
+      "risk_status": "AMAN",
+      "calculation_basis": "max(0, ceil(42.0) + 15 - 85) = 0 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-013",
+      "menu_name": "Drink Beng-Beng",
+      "category": "Minuman Dingin",
+      "unit": "gelas",
+      "unit_price": 7000,
+      "current_stock": 9,
+      "safety_stock": 15,
+      "predicted_3d_qty": 48.9,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 16.3
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 16.3
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 16.3
+        }
+      ],
+      "recommended_restock": 55,
+      "risk_status": "KRITIS",
+      "calculation_basis": "max(0, ceil(48.9) + 15 - 9) = 55 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-014",
+      "menu_name": "Aneka Cokolatos",
+      "category": "Minuman Dingin",
+      "unit": "gelas",
+      "unit_price": 7000,
+      "current_stock": 76,
+      "safety_stock": 27,
+      "predicted_3d_qty": 61.2,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 20.4
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 20.4
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 20.4
+        }
+      ],
+      "recommended_restock": 13,
+      "risk_status": "WASPADA",
+      "calculation_basis": "max(0, ceil(61.2) + 27 - 76) = 13 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-015",
+      "menu_name": "Susu Es",
+      "category": "Minuman Dingin",
+      "unit": "gelas",
+      "unit_price": 7000,
+      "current_stock": 119,
+      "safety_stock": 26,
+      "predicted_3d_qty": 55.8,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 18.6
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 18.6
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 18.6
+        }
+      ],
+      "recommended_restock": 0,
+      "risk_status": "AMAN",
+      "calculation_basis": "max(0, ceil(55.8) + 26 - 119) = 0 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-016",
+      "menu_name": "Milo",
+      "category": "Minuman Dingin",
+      "unit": "gelas",
+      "unit_price": 7000,
+      "current_stock": 16,
+      "safety_stock": 27,
+      "predicted_3d_qty": 77.1,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 25.7
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 25.7
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 25.7
+        }
+      ],
+      "recommended_restock": 89,
+      "risk_status": "KRITIS",
+      "calculation_basis": "max(0, ceil(77.1) + 27 - 16) = 89 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-017",
+      "menu_name": "Hilo",
+      "category": "Minuman Dingin",
+      "unit": "gelas",
+      "unit_price": 5000,
+      "current_stock": 90,
+      "safety_stock": 27,
+      "predicted_3d_qty": 76.8,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 25.6
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 25.6
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 25.6
+        }
+      ],
+      "recommended_restock": 14,
+      "risk_status": "WASPADA",
+      "calculation_basis": "max(0, ceil(76.8) + 27 - 90) = 14 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-018",
+      "menu_name": "Minuman Dingin Botol",
+      "category": "Minuman Dingin",
+      "unit": "botol",
+      "unit_price": 5000,
+      "current_stock": 135,
+      "safety_stock": 27,
+      "predicted_3d_qty": 64.8,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 21.6
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 21.6
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 21.6
+        }
+      ],
+      "recommended_restock": 0,
+      "risk_status": "AMAN",
+      "calculation_basis": "max(0, ceil(64.8) + 27 - 135) = 0 botol",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-019",
+      "menu_name": "Josua",
+      "category": "Minuman Dingin",
+      "unit": "gelas",
+      "unit_price": 7000,
+      "current_stock": 17,
+      "safety_stock": 28,
+      "predicted_3d_qty": 72.3,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 24.1
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 24.1
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 24.1
+        }
+      ],
+      "recommended_restock": 84,
+      "risk_status": "KRITIS",
+      "calculation_basis": "max(0, ceil(72.3) + 28 - 17) = 84 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-020",
+      "menu_name": "Kuku Bima Susu",
+      "category": "Minuman Dingin",
+      "unit": "gelas",
+      "unit_price": 7000,
+      "current_stock": 78,
+      "safety_stock": 27,
+      "predicted_3d_qty": 64.8,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 21.6
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 21.6
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 21.6
+        }
+      ],
+      "recommended_restock": 14,
+      "risk_status": "WASPADA",
+      "calculation_basis": "max(0, ceil(64.8) + 27 - 78) = 14 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-021",
+      "menu_name": "Hemaviton Susu",
+      "category": "Minuman Dingin",
+      "unit": "gelas",
+      "unit_price": 7000,
+      "current_stock": 152,
+      "safety_stock": 28,
+      "predicted_3d_qty": 74.1,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 24.7
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 24.7
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 24.7
+        }
+      ],
+      "recommended_restock": 0,
+      "risk_status": "AMAN",
+      "calculation_basis": "max(0, ceil(74.1) + 28 - 152) = 0 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-022",
+      "menu_name": "Aneka Pop Ice",
+      "category": "Minuman Dingin",
+      "unit": "gelas",
+      "unit_price": 5000,
+      "current_stock": 16,
+      "safety_stock": 27,
+      "predicted_3d_qty": 66.3,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 22.1
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 22.1
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 22.1
+        }
+      ],
+      "recommended_restock": 78,
+      "risk_status": "KRITIS",
+      "calculation_basis": "max(0, ceil(66.3) + 27 - 16) = 78 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-023",
+      "menu_name": "Aneka Uyu",
+      "category": "Minuman Dingin",
+      "unit": "gelas",
+      "unit_price": 5000,
+      "current_stock": 88,
+      "safety_stock": 28,
+      "predicted_3d_qty": 73.8,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 24.6
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 24.6
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 24.6
+        }
+      ],
+      "recommended_restock": 14,
+      "risk_status": "WASPADA",
+      "calculation_basis": "max(0, ceil(73.8) + 28 - 88) = 14 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-024",
+      "menu_name": "Aneka Nutrisari",
+      "category": "Minuman Dingin",
+      "unit": "gelas",
+      "unit_price": 5000,
+      "current_stock": 155,
+      "safety_stock": 27,
+      "predicted_3d_qty": 76.2,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 25.4
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 25.4
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 25.4
+        }
+      ],
+      "recommended_restock": 0,
+      "risk_status": "AMAN",
+      "calculation_basis": "max(0, ceil(76.2) + 27 - 155) = 0 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-025",
+      "menu_name": "Segar Dingin",
+      "category": "Minuman Dingin",
+      "unit": "gelas",
+      "unit_price": 5000,
+      "current_stock": 16,
+      "safety_stock": 27,
+      "predicted_3d_qty": 66.9,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 22.3
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 22.3
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 22.3
+        }
+      ],
+      "recommended_restock": 78,
+      "risk_status": "KRITIS",
+      "calculation_basis": "max(0, ceil(66.9) + 27 - 16) = 78 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-026",
+      "menu_name": "Adem Sari",
+      "category": "Minuman Dingin",
+      "unit": "gelas",
+      "unit_price": 5000,
+      "current_stock": 98,
+      "safety_stock": 27,
+      "predicted_3d_qty": 83.7,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 27.9
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 27.9
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 27.9
+        }
+      ],
+      "recommended_restock": 13,
+      "risk_status": "WASPADA",
+      "calculation_basis": "max(0, ceil(83.7) + 27 - 98) = 13 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-027",
+      "menu_name": "Kuku Bima",
+      "category": "Minuman Dingin",
+      "unit": "gelas",
+      "unit_price": 5000,
+      "current_stock": 145,
+      "safety_stock": 27,
+      "predicted_3d_qty": 70.8,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 23.6
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 23.6
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 23.6
+        }
+      ],
+      "recommended_restock": 0,
+      "risk_status": "AMAN",
+      "calculation_basis": "max(0, ceil(70.8) + 27 - 145) = 0 gelas",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-028",
+      "menu_name": "Mi Goreng Telur",
+      "category": "Mie Instan",
+      "unit": "porsi",
+      "unit_price": 12000,
+      "current_stock": 15,
+      "safety_stock": 25,
+      "predicted_3d_qty": 48.0,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 16.0
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 16.0
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 16.0
+        }
+      ],
+      "recommended_restock": 58,
+      "risk_status": "KRITIS",
+      "calculation_basis": "max(0, ceil(48.0) + 25 - 15) = 58 porsi",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-029",
+      "menu_name": "Mi Kuah Telur",
+      "category": "Mie Instan",
+      "unit": "porsi",
+      "unit_price": 12000,
+      "current_stock": 102,
+      "safety_stock": 29,
+      "predicted_3d_qty": 87.3,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 29.1
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 29.1
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 29.1
+        }
+      ],
+      "recommended_restock": 15,
+      "risk_status": "WASPADA",
+      "calculation_basis": "max(0, ceil(87.3) + 29 - 102) = 15 porsi",
+      "data_label": "simulasi"
+    },
+    {
+      "menu_id": "MNU-030",
+      "menu_name": "Nasi Lodeh Telur Tempe",
+      "category": "Nasi Segoro",
+      "unit": "porsi",
+      "unit_price": 13000,
+      "current_stock": 132,
+      "safety_stock": 27,
+      "predicted_3d_qty": 63.0,
+      "daily_forecast": [
+        {
+          "date": "2023-07-01",
+          "predicted_qty": 21.0
+        },
+        {
+          "date": "2023-07-02",
+          "predicted_qty": 21.0
+        },
+        {
+          "date": "2023-07-03",
+          "predicted_qty": 21.0
+        }
+      ],
+      "recommended_restock": 0,
+      "risk_status": "AMAN",
+      "calculation_basis": "max(0, ceil(63.0) + 27 - 132) = 0 porsi",
+      "data_label": "simulasi"
+    }
+  ]
+}
