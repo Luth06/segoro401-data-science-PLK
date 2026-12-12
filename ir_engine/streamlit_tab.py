@@ -267,19 +267,19 @@ def render_ir_tab(
                         st.markdown(f"#### {item.menu_name} (`{item.menu_id}`)")
                         st.write(item.description)
                         st.markdown(
-                            "<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));"
-                            "gap:10px;margin:10px 0 12px 0;'>"
-                            "  <div style='border:1px solid #CFD8DC;border-radius:8px;padding:10px 12px;background:#FAFAFA;'>"
-                            "    <div style='font-size:12px;color:#607D8B;'>Harga</div>"
-                            f"    <div style='font-size:20px;font-weight:700;color:#263238;margin-top:2px;'>{_fmt_rp(item.unit_price)}</div>"
+                            "<div style='display:grid;grid-template-columns:repeat(3,minmax(0,1fr));"
+                            "gap:8px;margin:10px 0 12px 0;'>"
+                            "  <div style='border:1px solid #CFD8DC;border-radius:8px;padding:8px 10px;background:#FAFAFA;'>"
+                            "    <div style='font-size:11px;color:#607D8B;'>Harga</div>"
+                            f"    <div style='font-size:18px;font-weight:700;color:#263238;margin-top:2px;white-space:nowrap;'>{_fmt_rp(item.unit_price)}</div>"
                             "  </div>"
-                            "  <div style='border:1px solid #CFD8DC;border-radius:8px;padding:10px 12px;background:#FAFAFA;'>"
-                            "    <div style='font-size:12px;color:#607D8B;'>Terjual</div>"
-                            f"    <div style='font-size:20px;font-weight:700;color:#263238;margin-top:2px;'>{_fmt_bulat(item.pop_qty)} <span style='font-size:13px;font-weight:500;color:#546E7A;'>{item.unit}</span></div>"
+                            "  <div style='border:1px solid #CFD8DC;border-radius:8px;padding:8px 10px;background:#FAFAFA;'>"
+                            "    <div style='font-size:11px;color:#607D8B;'>Terjual</div>"
+                            f"    <div style='font-size:18px;font-weight:700;color:#263238;margin-top:2px;white-space:nowrap;'>{_fmt_bulat(item.pop_qty)} <span style='font-size:12px;font-weight:500;color:#546E7A;'>{item.unit}</span></div>"
                             "  </div>"
-                            "  <div style='border:1px solid #CFD8DC;border-radius:8px;padding:10px 12px;background:#FAFAFA;'>"
-                            "    <div style='font-size:12px;color:#607D8B;'>Urutan Laris</div>"
-                            f"    <div style='font-size:20px;font-weight:700;color:#263238;margin-top:2px;'>#{item.popularity_rank} <span style='font-size:13px;font-weight:500;color:#546E7A;'>/ {len(df_menu)}</span></div>"
+                            "  <div style='border:1px solid #CFD8DC;border-radius:8px;padding:8px 10px;background:#FAFAFA;'>"
+                            "    <div style='font-size:11px;color:#607D8B;'>Urutan Laris</div>"
+                            f"    <div style='font-size:18px;font-weight:700;color:#263238;margin-top:2px;white-space:nowrap;'>#{item.popularity_rank} <span style='font-size:12px;font-weight:500;color:#546E7A;'>/ {len(df_menu)}</span></div>"
                             "  </div>"
                             "</div>",
                             unsafe_allow_html=True,
@@ -291,15 +291,18 @@ def render_ir_tab(
                         )
                     with d2:
                         df_item_daily = df_daily_all[df_daily_all["menu_id"] == item.menu_id].copy()
-                        if not df_item_daily.empty and "qty_sold" in df_item_daily.columns:
+                        qty_col = "daily_qty" if "daily_qty" in df_item_daily.columns else (
+                            "qty_sold" if "qty_sold" in df_item_daily.columns else None
+                        )
+                        if not df_item_daily.empty and qty_col is not None:
                             date_col = "date_dt" if "date_dt" in df_item_daily.columns else "date"
                             df_item_daily = df_item_daily.sort_values(date_col).tail(30)
                             fig_mini = px.area(
                                 df_item_daily,
                                 x=date_col,
-                                y="qty_sold",
+                                y=qty_col,
                                 title=f"Penjualan 30 Hari Terakhir ({item.menu_name})",
-                                labels={date_col: "Tanggal", "qty_sold": "Porsi"},
+                                labels={date_col: "Tanggal", qty_col: item.unit.capitalize()},
                             )
                             fig_mini.update_traces(line_color=WARNA_AKSEN, fillcolor="rgba(230,81,0,0.14)")
                             fig_mini.update_layout(

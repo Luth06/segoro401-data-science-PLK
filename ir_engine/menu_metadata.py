@@ -238,7 +238,13 @@ def build_enriched_menu_corpus(
         corpus["active_omzet"] = corpus["master_total_qty"] * corpus["unit_price"]
 
     # Hitung tren 14 hari terakhir dari df_daily jika tersedia
-    if df_daily is not None and not df_daily.empty and "qty_sold" in df_daily.columns:
+    qty_col = None
+    if df_daily is not None and not df_daily.empty:
+        for cand in ("daily_qty", "qty_sold"):
+            if cand in df_daily.columns:
+                qty_col = cand
+                break
+    if df_daily is not None and not df_daily.empty and qty_col is not None:
         df_d = df_daily.copy()
         date_col = "date_dt" if "date_dt" in df_d.columns else "date"
         df_d["_dt"] = pd.to_datetime(df_d[date_col], errors="coerce")
@@ -247,9 +253,9 @@ def build_enriched_menu_corpus(
             cutoff = max_dt - pd.Timedelta(days=13)
             agg_14 = (
                 df_d[df_d["_dt"] >= cutoff]
-                .groupby("menu_id", as_index=False)["qty_sold"]
+                .groupby("menu_id", as_index=False)[qty_col]
                 .sum()
-                .rename(columns={"qty_sold": "recent_14d_qty"})
+                .rename(columns={qty_col: "recent_14d_qty"})
             )
             corpus = corpus.merge(agg_14, on="menu_id", how="left")
             corpus["recent_14d_qty"] = corpus["recent_14d_qty"].fillna(0.0)
