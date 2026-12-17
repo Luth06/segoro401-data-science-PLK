@@ -944,7 +944,7 @@ st.title("Dasbor Warkop Segoro 401")
 st.caption("Capstone Project Asah 2026 · Tim A26-CS253 · Modul Data Science & Integrasi Analitik")
 
 st.warning(
-    "**MODE SIMULASI** — Data bukan transaksi riil. "
+    "**MODE SIMULASI** Data bukan transaksi riil. "
     "**Belum untuk keputusan stok riil.**"
 )
 with st.expander("Penjelasan lengkap data simulasi"):

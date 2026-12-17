@@ -85,6 +85,12 @@ def _render_suggestion_card(res: SearchResult, is_top1: bool = False) -> str:
     )
 
 
+def _pilih_kueri_cepat(query_val: str) -> None:
+    """Callback tombol pencarian cepat agar ir_query_input diubah sebelum widget dibuat."""
+    st.session_state["ir_query_input"] = query_val
+    st.session_state["ir_selected_menu_id"] = None
+
+
 def render_ir_tab(
     df_menu: pd.DataFrame,
     df_trx_filtered: pd.DataFrame,
@@ -170,11 +176,18 @@ def render_ir_tab(
         )
     with col_cat:
         cat_opts = ["Semua kategori"] + sorted(df_menu["category"].dropna().unique().tolist())
-        default_cat_idx = cat_opts.index(selected_cat) if selected_cat in cat_opts else 0
+        target_sidebar_cat = selected_cat if selected_cat in cat_opts else "Semua kategori"
+        prev_sidebar_cat = st.session_state.get("_ir_prev_sidebar_cat")
+        if (
+            "ir_cat_filter" not in st.session_state
+            or prev_sidebar_cat != target_sidebar_cat
+            or st.session_state["ir_cat_filter"] not in cat_opts
+        ):
+            st.session_state["ir_cat_filter"] = target_sidebar_cat
+            st.session_state["_ir_prev_sidebar_cat"] = target_sidebar_cat
         ir_cat = st.selectbox(
             "Kategori",
             options=cat_opts,
-            index=default_cat_idx,
             label_visibility="collapsed",
             key="ir_cat_filter",
         )
@@ -196,10 +209,13 @@ def render_ir_tab(
         for j, (lbl, q_val) in enumerate(row_items):
             idx_global = row_start + j
             with chip_cols[j]:
-                if st.button(lbl, key=f"ir_chip_{idx_global}", width="stretch"):
-                    st.session_state["ir_query_input"] = q_val
-                    st.session_state["ir_selected_menu_id"] = None
-                    st.rerun()
+                st.button(
+                    lbl,
+                    key=f"ir_chip_{idx_global}",
+                    width="stretch",
+                    on_click=_pilih_kueri_cepat,
+                    args=(q_val,),
+                )
 
     cat_arg = None if ir_cat == "Semua kategori" else ir_cat
     suggestions = engine.suggest(
@@ -469,26 +485,31 @@ def render_ir_tab(
     row_base = summary_df[summary_df["method_key"] == "baseline_substring"].iloc[0]
     row_hyb = summary_df[summary_df["method_key"] == "hybrid_bm25"].iloc[0]
 
+    diff_ndcg = float(row_hyb["NDCG@5"] - row_base["NDCG@5"])
+    diff_mrr = float(row_hyb["MRR"] - row_base["MRR"])
+    diff_prec = float(row_hyb["Precision@5"] - row_base["Precision@5"])
+    diff_zero = float(row_hyb["Zero-Result (%)"] - row_base["Zero-Result (%)"])
+
     k1, k2, k3, k4 = st.columns(4)
     k1.metric(
         "NDCG@5",
         f"{row_hyb['NDCG@5']:.4f}",
-        delta=f"+{(row_hyb['NDCG@5'] - row_base['NDCG@5']):.4f} vs abjad",
+        delta=f"{diff_ndcg:+.4f} vs abjad",
     )
     k2.metric(
         "MRR",
         f"{row_hyb['MRR']:.4f}",
-        delta=f"+{(row_hyb['MRR'] - row_base['MRR']):.4f} vs abjad",
+        delta=f"{diff_mrr:+.4f} vs abjad",
     )
     k3.metric(
         "Precision@5",
         f"{row_hyb['Precision@5']:.4f}",
-        delta=f"+{(row_hyb['Precision@5'] - row_base['Precision@5']):.4f} vs abjad",
+        delta=f"{diff_prec:+.4f} vs abjad",
     )
     k4.metric(
         "Kueri tanpa hasil",
         f"{row_hyb['Zero-Result (%)']:.1f}%",
-        delta=f"{(row_hyb['Zero-Result (%)'] - row_base['Zero-Result (%)']):.1f}% vs abjad",
+        delta=f"{diff_zero:+.1f}% vs abjad",
         delta_color="inverse",
     )
 
